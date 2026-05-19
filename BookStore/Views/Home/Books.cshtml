@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "Books";
+}
+
+<!-- SEARCH -->
+<div class="text-center mb-4">
+    <input type="text" class="form-control w-50 mx-auto"
+           placeholder="Search books..."
+           onkeyup="searchBooks()" id="searchInput">
+</div>
+
+<!-- FILTER -->
+<div class="text-center mb-4">
+
+    <button class="btn btn-dark" onclick="filterBooks('all')">All</button>
+    <button class="btn btn-outline-dark" onclick="filterBooks('spiritual')">Spiritual</button>
+    <button class="btn btn-outline-dark" onclick="filterBooks('self')">Self Growth</button>
+    <button class="btn btn-outline-dark" onclick="filterBooks('mindfulness')">Mindfulness</button>
+    <button class="btn btn-outline-dark" onclick="filterBooks('business')">Business</button>
+
+</div>
+
+<!-- BOOK GRID -->
+<div class="row g-4">
+
+    <!-- SPIRITUAL -->
+    <div class="col-md-4 book-item" data-category="spiritual">
+        <div class="book-card p-2">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f">
+            <div class="p-2 text-center">
+                <h5>The Power of Now</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 book-item" data-category="spiritual">
+        <div class="book-card p-2">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66">
+            <div class="p-2 text-center">
+                <h5>Inner Peace</h5>
+            </div>
+        </div>
+    </div>
+
+    <!-- SELF -->
+    <div class="col-md-4 book-item" data-category="self">
+        <div class="book-card p-2">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794">
+            <div class="p-2 text-center">
+                <h5>Atomic Habits</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 book-item" data-category="self">
+        <div class="book-card p-2">
+            <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc">
+            <div class="p-2 text-center">
+                <h5>Deep Work</h5>
+            </div>
+        </div>
+    </div>
+
+    <!-- MINDFULNESS -->
+    <div class="col-md-4 book-item" data-category="mindfulness">
+        <div class="book-card p-2">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773">
+            <div class="p-2 text-center">
+                <h5>Mindfulness Guide</h5>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="col-md-4 book-item" data-category="business">
+        <div class="book-card p-2">
+            <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d">
+            <div class="p-2 text-center">
+                <h5>Think and Grow Rich</h5>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPT FIX -->
+<script>
+
+    window.filterBooks = function (category) {
+
+        let books = document.querySelectorAll(".book-item");
+
+        books.forEach(book => {
+
+            let cat = book.getAttribute("data-category");
+
+            if (category === "all" || cat === category) {
+                book.style.display = "block";
+            } else {
+                book.style.display = "none";
+            }
+
+        });
+
+    };
+
+    window.searchBooks = function () {
+
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let books = document.querySelectorAll(".book-item");
+
+        books.forEach(book => {
+
+            let title = book.querySelector("h5").innerText.toLowerCase();
+
+            if (title.includes(input)) {
+                book.style.display = "block";
+            } else {
+                book.style.display = "none";
+            }
+
+        });
+
+    };
+
+</script>
